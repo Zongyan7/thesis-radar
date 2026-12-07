@@ -30,8 +30,12 @@ The analysis uses abstracts available for the current search. It is an explorato
 
 ### Search results
 
-![Thesis Radar showing nursing-related Theseus papers](screenshots/search-results.jpg)
+![Thesis Radar showing embedded systems thesis search results](screenshots/search-results.png)
+
+### Add a source abstract
+
+![Pasting the original Theseus abstract into the matching record](screenshots/abstract-input.png)
 
 ### Example Gemini analysis
 
-![Analysis of the supplied nursing thesis abstract with two proposed follow-up studies](screenshots/ai-analysis.jpg)
+![Gemini analysis and proposed follow-ups for an embedded firmware thesis](screenshots/ai-analysis.png)
