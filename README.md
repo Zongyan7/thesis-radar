@@ -1,12 +1,20 @@
 # Thesis Radar
 
-A small Flask app for Metropolia students who want to check how a potential thesis topic overlaps with earlier work and find a more specific research question.
+Have a thesis idea but aren't sure where to start? Thesis Radar helps Metropolia students find related theses and turn a broad topic into a question they can try out.
 
-The app searches Metropolia's Theseus collection through Finna and links to the original records. Gemini embeddings rank candidate papers. When abstracts are available, Gemini compares them with the student's idea and proposes follow-up questions with numbered references to the displayed papers.
+- **Find examples.** Type a topic like `embedded` or `LoRaWAN` to see related Metropolia theses and open their original Theseus pages.
+- **See what others already tried.** Gemini compares your idea with the available abstracts and shows which papers its suggestions are based on.
+- **Find a next step.** For example, an existing thesis might explain how to update firmware while a device is running. Your follow-up could be to build a prototype and measure how much extra memory the update needs. That's a concrete idea to discuss with your supervisor.
 
-## Run locally (Windows PowerShell)
+## Try it
 
-Requires Python 3.10+ and internet access.
+1. Enter a topic and click **Compare theses**.
+2. If an abstract is missing, open the Theseus link and paste the abstract into the field under that paper.
+3. Click **Analyze with supplied abstracts** to see how your idea overlaps with the papers and what you could explore next.
+
+## Run locally
+
+You'll need Python 3.10+ and an internet connection. Set a Gemini API key to use the AI features. You can search for theses without one.
 
 ```powershell
 python -m venv .venv
@@ -16,26 +24,18 @@ $env:GEMINI_API_KEY = [System.Net.NetworkCredential]::new('', $key).Password
 .\.venv\Scripts\python.exe -m flask --app radar_ready run
 ```
 
-Open [localhost:5000](http://127.0.0.1:5000/). You can leave the key unset to use Finna search by relevance.
-
-## Try it
-
-1. Enter a topic such as **nursing** or **LoRaWAN** and select **Compare theses**.
-2. Open a thesis title to see its Theseus record. If the app could not retrieve an abstract, open the paste field under that result and paste its public abstract.
-3. Select **Analyze with supplied abstracts**. Match the numbered references in the analysis to the displayed records.
-
-The analysis uses abstracts available for the current search. It is an exploratory comparison of research topics. Confirm proposed research gaps against the full papers and wider literature.
+Open [localhost:5000](http://127.0.0.1:5000/).
 
 ## Screenshots
 
-### Search results
+**1. Find related theses**
 
-![Thesis Radar showing embedded systems thesis search results](screenshots/search-results.png)
+![Search results for embedded systems theses](screenshots/search-results.png)
 
-### Add a source abstract
+**2. Add an abstract if needed**
 
-![Pasting the original Theseus abstract into the matching record](screenshots/abstract-input.png)
+![An abstract pasted into its matching Theseus result](screenshots/abstract-input.png)
 
-### Example Gemini analysis
+**3. Get ideas for what to test next**
 
-![Gemini analysis and proposed follow-ups for an embedded firmware thesis](screenshots/ai-analysis.png)
+![Gemini suggestions for an embedded firmware thesis](screenshots/ai-analysis.png)
